@@ -503,4 +503,1529 @@
         linear-gradient(335deg, #36322e 23px, transparent 23px),
         linear-gradient(155deg, #36322e 23px, transparent 23px);
       background-size: 58px 58px;
-      background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px
+      background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
+    }
+
+    .puzzle-card {
+      width: 100%;
+      max-width: 380px;
+      background: rgba(23, 20, 18, 0.94);
+      border: 4px solid #f59e0b;
+      border-radius: 26px;
+      padding: 22px 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .puzzle-prompt {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1.5px solid #f59e0b;
+      color: #fde68a;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    #syllablesRow {
+      display: flex;
+      flex-direction: row;
+      direction: rtl;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .syllable-btn {
+      min-width: 82px;
+      height: 82px;
+      padding: 0 16px;
+      border-radius: 20px;
+      background: #44403c;
+      border: 3px solid #78716c;
+      color: #d6d3d1;
+      font-size: 36px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .syllable-btn.lit {
+      background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
+      border-color: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.85);
+      transform: scale(1.07);
+    }
+
+    .syllable-btn.done {
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      border-color: #bbf7d0;
+      color: #ffffff;
+    }
+
+    #smashWordBtn {
+      min-width: 210px;
+      padding: 16px 28px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      border: 4px solid #ffffff;
+      color: #0f172a;
+      font-size: 42px;
+      font-weight: 900;
+      box-shadow: 0 0 30px rgba(250, 204, 21, 0.9);
+    }
+
+    /* ================= 4. شاشة الفوز والاحتفال ================= */
+    #victoryScreen {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0b1736 78%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    #confettiCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .victory-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 360px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 3px solid #facc15;
+      border-radius: 26px;
+      padding: 24px 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .victory-trophy {
+      font-size: 64px;
+    }
+
+    .victory-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .victory-stats {
+      font-size: 18px;
+      font-weight: 800;
+      color: #e0f2fe;
+    }
+
+    .victory-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 13px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
+      color: #0f172a;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .btn-blue {
+      width: 100%;
+      padding: 12px;
+      border-radius: 16px;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    #toastMsg {
+      position: absolute;
+      bottom: 135px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1.5px solid #facc15;
+      color: #fef08a;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="appRoot">
+    <!-- الشريط العلوي الموحد -->
+    <div id="topHud">
+      <button type="button" id="soundBtn" class="hud-pill" aria-label="الصوت">🔊</button>
+      <div id="starsBadge" class="hud-pill">⭐ <span id="starsCountText">0</span></div>
+      <div id="progressPanel" class="hidden">
+        <div class="progress-labels">
+          <span id="wallCounterText">السُّورُ 1 / 10</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill"></div>
+        </div>
+      </div>
+      <button type="button" id="garageHomeBtn" class="hud-pill hidden">المَرْآبُ 🏠</button>
+    </div>
+
+    <!-- 1. شاشة المرآب -->
+    <section id="garageScreen">
+      <div class="garage-header">
+        <div class="garage-badge">مَرْآبُ الأَبْطالِ – اخْتَرْ سَيّارَتَكَ</div>
+        <h1 class="garage-title">سِباقُ الأَبْطالِ وَسُورُ الكَلِماتِ</h1>
+      </div>
+
+      <div class="showroom-stage">
+        <div class="spotlight-cone"></div>
+        <div class="podium-row">
+          <button type="button" id="prevCarBtn" class="arrow-nav-btn" aria-label="السابقة">❯</button>
+          <div class="podium-box">
+            <div class="podium-ring"></div>
+            <canvas id="garageCanvas" width="245" height="156"></canvas>
+          </div>
+          <button type="button" id="nextCarBtn" class="arrow-nav-btn" aria-label="التالية">❮</button>
+        </div>
+        <div class="car-name-bar">
+          <span id="selectedCarTitle">الصّاروخُ</span>
+          <button type="button" id="revSoundBtn">صَوْتُ المُحَرِّكِ 🔊</button>
+        </div>
+      </div>
+
+      <div class="car-grid" id="carCardsGrid">
+        <button type="button" class="car-card active" data-idx="0">
+          <span class="car-dot" style="background:#ef4444;"></span>
+          <span>الصّاروخُ</span>
+        </button>
+        <button type="button" class="car-card" data-idx="1">
+          <span class="car-dot" style="background:#facc15;"></span>
+          <span>البَرْقُ</span>
+        </button>
+        <button type="button" class="car-card" data-idx="2">
+          <span class="car-dot" style="background:#3b82f6;"></span>
+          <span>النَّمِرُ</span>
+        </button>
+        <button type="button" class="car-card" data-idx="3">
+          <span class="car-dot" style="background:#a855f7;"></span>
+          <span>الوَحْشُ</span>
+        </button>
+      </div>
+
+      <div class="options-row">
+        <div class="option-box">
+          <div class="option-label">عَدَدُ الكَلِماتِ</div>
+          <div class="seg-row" id="countSelector">
+            <button type="button" class="seg-btn active" data-count="10">10</button>
+            <button type="button" class="seg-btn" data-count="25">25</button>
+            <button type="button" class="seg-btn" data-count="52">52</button>
+          </div>
+        </div>
+        <div class="option-box">
+          <div class="option-label">طَريقَةُ التَّرْتيبِ</div>
+          <div class="seg-row" id="orderSelector">
+            <button type="button" class="seg-btn active" data-order="seq">بِالتَّرْتيب</button>
+            <button type="button" class="seg-btn" data-order="rand">عَشْوائِيٌّ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="garage-actions">
+        <button type="button" id="startRaceBtn">انْطَلِقْ لِلسِّباقِ 🏁</button>
+      </div>
+    </section>
+
+    <!-- 2. شاشة السباق -->
+    <section id="raceScreen" class="hidden">
+      <canvas id="raceCanvas"></canvas>
+
+      <div id="countdownOverlay" class="hidden">
+        <div id="countdownText">3</div>
+      </div>
+
+      <!-- زر القنبلة على يمين الشاشة -->
+      <div id="bombDock">
+        <button type="button" id="bombBtn" class="empty">
+          <span id="bombCountBadge">0</span>
+          <span class="bomb-emoji">💣</span>
+          <span class="bomb-label">قُنْبُلَةٌ</span>
+        </button>
+      </div>
+
+      <!-- المقود الرياضي السفلي (أسفل السيارة بالكامل) -->
+      <div id="wheelDock">
+        <svg id="steeringWheel" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#1e293b" stroke-width="14" />
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#334155" stroke-width="2" />
+          <!-- شريط أحمر علوي لتحديد المنتصف -->
+          <rect x="55" y="4" width="10" height="14" rx="3" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+          <!-- أذرع المقود -->
+          <rect x="14" y="55" width="92" height="10" rx="4" fill="#64748b" />
+          <rect x="55" y="60" width="10" height="46" rx="4" fill="#64748b" />
+          <!-- مقابض جانبية -->
+          <rect x="8" y="42" width="12" height="36" rx="6" fill="#0f172a" />
+          <rect x="100" y="42" width="12" height="36" rx="6" fill="#0f172a" />
+          <!-- مركز المقود والنجمة الذهبية -->
+          <circle cx="60" cy="60" r="18" fill="#0f172a" stroke="#facc15" stroke-width="3" />
+          <polygon points="60,48 63.5,55.5 71.5,56.5 65.5,62 67,70 60,66 53,70 54.5,62 48.5,56.5 56.5,55.5" fill="#facc15" />
+        </svg>
+        <div class="wheel-hint">حَرِّكِ المِقْوَدَ يَميناً وَيَساراً</div>
+      </div>
+    </section>
+
+    <!-- 3. شاشة السور المقرّبة ومربعات المقاطع -->
+    <section id="wallPuzzleScreen" class="hidden">
+      <div class="puzzle-card">
+        <div id="puzzlePrompt" class="puzzle-prompt">اقْرَأِ المَقْطَعَ المُضيءَ وَاضْغَطْ عَلَيْهِ بِالتَّرْتيبِ 👇</div>
+        <div id="syllablesRow"></div>
+        <button type="button" id="smashWordBtn" class="hidden">روبي</button>
+      </div>
+    </section>
+
+    <!-- 4. شاشة الفوز والاحتفال -->
+    <section id="victoryScreen" class="hidden">
+      <canvas id="confettiCanvas"></canvas>
+      <div class="victory-card">
+        <div class="victory-trophy">🏆</div>
+        <div class="victory-title">أَحْسَنْتَ يا بَطَلُ!</div>
+        <div id="victoryStatsText" class="victory-stats">جَمَعْتَ 10 نُجومٍ ذَهَبِيَّةٍ ⭐</div>
+        <div class="victory-btns">
+          <button type="button" id="playAgainBtn" class="btn-gold">الْعَبْ مَرَّةً أُخْرَى 🏁</button>
+          <button type="button" id="victoryGarageBtn" class="btn-blue">العَوْدَةُ لِلْمَرْآبِ 🏠</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="toastMsg" class="hidden"></div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ================= 1. قائمة الـ 52 كلمة الدقيقة بالتشكيل وتقطيعها ================= */
+      const MASTER_WORDS = [
+        { word: "روبي", parts: ["رو", "بي"] },
+        { word: "لارا", parts: ["لا", "را"] },
+        { word: "حامي", parts: ["حا", "مي"] },
+        { word: "حَمَدَ", parts: ["حَ", "مَ", "دَ"] },
+        { word: "صوصُ", parts: ["صو", "صُ"] },
+        { word: "بابُ", parts: ["با", "بُ"] },
+        { word: "سالي", parts: ["سا", "لي"] },
+        { word: "فادي", parts: ["فا", "دي"] },
+        { word: "مالَ", parts: ["ما", "لَ"] },
+        { word: "سامي", parts: ["سا", "مي"] },
+        { word: "قاسِمُ", parts: ["قا", "سِ", "مُ"] },
+        { word: "داني", parts: ["دا", "ني"] },
+        { word: "قارِبُ", parts: ["قا", "رِ", "بُ"] },
+        { word: "رامي", parts: ["را", "مي"] },
+        { word: "ديما", parts: ["دي", "ما"] },
+        { word: "حامِدُ", parts: ["حا", "مِ", "دُ"] },
+        { word: "وادي", parts: ["وا", "دي"] },
+        { word: "حَنانُ", parts: ["حَ", "نا", "نُ"] },
+        { word: "فيلُ", parts: ["في", "لُ"] },
+        { word: "نارَ", parts: ["نا", "رَ"] },
+        { word: "قَمَرُ", parts: ["قَ", "مَ", "رُ"] },
+        { word: "رَسَمَ", parts: ["رَ", "سَ", "مَ"] },
+        { word: "راما", parts: ["را", "ما"] },
+        { word: "حِصانُ", parts: ["حِ", "صا", "نُ"] },
+        { word: "صابونُ", parts: ["صا", "بو", "نُ"] },
+        { word: "لينا", parts: ["لي", "نا"] },
+        { word: "حَنينُ", parts: ["حَ", "ني", "نُ"] },
+        { word: "رَبابُ", parts: ["رَ", "با", "بُ"] },
+        { word: "قَلَمُ", parts: ["قَ", "لَ", "مُ"] },
+        { word: "نِبالُ", parts: ["نِ", "با", "لُ"] },
+        { word: "فولُ", parts: ["فو", "لُ"] },
+        { word: "دَرَسَ", parts: ["دَ", "رَ", "سَ"] },
+        { word: "رامي", parts: ["را", "مي"] },
+        { word: "ميرا", parts: ["مي", "را"] },
+        { word: "نامَ", parts: ["نا", "مَ"] },
+        { word: "بَسامُ", parts: ["بَ", "سا", "مُ"] },
+        { word: "حَصَدَ", parts: ["حَ", "صَ", "دَ"] },
+        { word: "دارُ", parts: ["دا", "رُ"] },
+        { word: "يارا", parts: ["يا", "را"] },
+        { word: "لَبَسَ", parts: ["لَ", "بَ", "سَ"] },
+        { word: "نورا", parts: ["نو", "را"] },
+        { word: "زَحَفَ", parts: ["زَ", "حَ", "فَ"] },
+        { word: "زِيادُ", parts: ["زِ", "يا", "دُ"] },
+        { word: "زادَ", parts: ["زا", "دَ"] },
+        { word: "حِزامُ", parts: ["حِ", "زا", "مُ"] },
+        { word: "زارَ", parts: ["زا", "رَ"] },
+        { word: "بابا", parts: ["با", "با"] },
+        { word: "ماما", parts: ["ما", "ما"] },
+        { word: "راني", parts: ["را", "ني"] },
+        { word: "مَنالُ", parts: ["مَ", "نا", "لُ"] },
+        { word: "بَيانُ", parts: ["بَ", "يا", "نُ"] },
+        { word: "حَصَدَ", parts: ["حَ", "صَ", "دَ"] }
+      ];
+
+      /* ================= 2. بيانات السيارات ================= */
+      const CAR_TYPES = [
+        { name: "الصّاروخُ", body: "#ef4444", dark: "#991b1b", stripe: "#ffffff", plate: "HERO-1" },
+        { name: "البَرْقُ", body: "#facc15", dark: "#a16207", stripe: "#0f172a", plate: "HERO-1" },
+        { name: "النَّمِرُ", body: "#3b82f6", dark: "#1e3a8a", stripe: "#ffffff", plate: "HERO-1" },
+        { name: "الوَحْشُ", body: "#a855f7", dark: "#581c87", stripe: "#fde047", plate: "HERO-1" }
+      ];
+
+      /* ================= 3. مراجع العناصر ================= */
+      const soundBtn = document.getElementById("soundBtn");
+      const starsCountText = document.getElementById("starsCountText");
+      const progressPanel = document.getElementById("progressPanel");
+      const wallCounterText = document.getElementById("wallCounterText");
+      const progressPct = document.getElementById("progressPct");
+      const progressFill = document.getElementById("progressFill");
+      const garageHomeBtn = document.getElementById("garageHomeBtn");
+
+      const garageScreen = document.getElementById("garageScreen");
+      const garageCanvas = document.getElementById("garageCanvas");
+      const garageCtx = garageCanvas ? garageCanvas.getContext("2d") : null;
+      const selectedCarTitle = document.getElementById("selectedCarTitle");
+
+      const raceScreen = document.getElementById("raceScreen");
+      const raceCanvas = document.getElementById("raceCanvas");
+      const raceCtx = raceCanvas ? raceCanvas.getContext("2d") : null;
+      const countdownOverlay = document.getElementById("countdownOverlay");
+      const countdownText = document.getElementById("countdownText");
+
+      const bombBtn = document.getElementById("bombBtn");
+      const bombCountBadge = document.getElementById("bombCountBadge");
+      const steeringWheel = document.getElementById("steeringWheel");
+
+      const wallPuzzleScreen = document.getElementById("wallPuzzleScreen");
+      const puzzlePrompt = document.getElementById("puzzlePrompt");
+      const syllablesRow = document.getElementById("syllablesRow");
+      const smashWordBtn = document.getElementById("smashWordBtn");
+
+      const victoryScreen = document.getElementById("victoryScreen");
+      const confettiCanvas = document.getElementById("confettiCanvas");
+      const confettiCtx = confettiCanvas ? confettiCanvas.getContext("2d") : null;
+      const victoryStatsText = document.getElementById("victoryStatsText");
+      const toastMsg = document.getElementById("toastMsg");
+
+      /* ================= 4. حالة اللعبة ================= */
+      let state = "GARAGE"; // GARAGE | COUNTDOWN | RACING | PUZZLE | VICTORY
+      let soundOn = true;
+      let audioCtx = null;
+
+      let chosenCarIdx = 0;
+      let chosenCount = 10;
+      let chosenOrder = "seq";
+      let garageFlame = 0;
+
+      let sessionWords = [];
+      let wordIdx = 0;
+      let nextSyllableIdx = 0;
+      let stars = 0;
+      let bombs = 0;
+
+      let canvasW = window.innerWidth || 390;
+      let canvasH = window.innerHeight || 844;
+
+      // متغيرات الطريق والسباق
+      let roadScroll = 0;
+      const SEGMENT_LENGTH = 2.8; // مسافة طويلة وممتعة بين الأسوار
+      let wallProgress = 0; // 0 عند البداية -> 1 عند الوصول للسور
+
+      let playerLane = 0; // -1 إلى +1
+      let steerVal = 0;   // -1 إلى +1
+      let draggingWheel = false;
+      let dragStartX = 0;
+      let keyLeft = false;
+      let keyRight = false;
+
+      let jumpHeight = 0;
+      let jumpVel = 0;
+      let padDist = 0.65;
+      let padLane = 0;
+
+      // 3 سيارات منافسة متباعدة فقط
+      let rivals = [];
+      let particles = [];
+      let missiles = [];
+      let confettiPieces = [];
+      let toastTimer = null;
+      let countdownTimer = null;
+
+      /* ================= 5. ربط اللمس والنقر الآمن ================= */
+      function bindAction(el, fn) {
+        if (!el) return;
+        let lastTime = 0;
+        function run(e) {
+          const now = Date.now();
+          if (now - lastTime < 220) return;
+          lastTime = now;
+          fn(e);
+        }
+        el.onclick = run;
+        el.ontouchstart = function (e) {
+          run(e);
+        };
+      }
+
+      function showToast(msg) {
+        if (!toastMsg) return;
+        toastMsg.textContent = msg;
+        toastMsg.classList.remove("hidden");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastMsg.classList.add("hidden");
+        }, 2300);
+      }
+
+      /* ================= 6. نظام الصوت الآمن (Web Audio API) ================= */
+      function getAudio() {
+        if (!soundOn) return null;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume().catch(function () {});
+          }
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playBeep(freq, dur, type, delay, vol) {
+        try {
+          const ctx = getAudio();
+          if (!ctx) return;
+          const t0 = ctx.currentTime + (delay || 0);
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(vol || 0.12, t0);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + dur + 0.02);
+        } catch (e) {}
+      }
+
+      function playEngineSound() {
+        garageFlame = 0.45;
+        playBeep(95, 0.14, "sawtooth", 0, 0.12);
+        playBeep(145, 0.22, "sawtooth", 0.09, 0.14);
+        playBeep(115, 0.18, "triangle", 0.22, 0.10);
+      }
+
+      function playBoomSound() {
+        try {
+          const ctx = getAudio();
+          if (!ctx) return;
+          const len = Math.floor(ctx.sampleRate * 0.35);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.1));
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.25, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+          src.connect(gain);
+          gain.connect(ctx.destination);
+          src.start();
+        } catch (e) {}
+      }
+
+      function playVictoryApplause() {
+        try {
+          playBeep(523.25, 0.22, "triangle", 0.0, 0.16);
+          playBeep(659.25, 0.22, "triangle", 0.15, 0.16);
+          playBeep(783.99, 0.25, "triangle", 0.30, 0.18);
+          playBeep(1046.5, 0.55, "triangle", 0.45, 0.20);
+
+          const ctx = getAudio();
+          if (!ctx) return;
+          for (let burst = 0; burst < 6; burst++) {
+            const delay = burst * 0.22;
+            const len = Math.floor(ctx.sampleRate * 0.32);
+            const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+            }
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            const filter = ctx.createBiquadFilter();
+            filter.type = "bandpass";
+            filter.frequency.value = 1100 + burst * 90;
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.14, ctx.currentTime + delay);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.32);
+            src.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            src.start(ctx.currentTime + delay);
+          }
+        } catch (e) {}
+      }
+
+      /* ================= 7. رسم السيارة الرياضية من الخلف (منظور أرضي مباشر) ================= */
+      function drawRearSportsCar(ctx, cx, cy, scale, spec, tilt, flameOn) {
+        if (!ctx) return;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(scale, scale);
+        ctx.rotate(tilt || 0);
+
+        ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
+        ctx.beginPath();
+        ctx.ellipse(0, 8, 56, 13, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(-52, -16, 16, 24);
+        ctx.fillRect(36, -16, 16, 24);
+
+        ctx.fillStyle = spec.dark;
+        ctx.beginPath();
+        ctx.roundRect(-46, -28, 92, 30, 8);
+        ctx.fill();
+
+        ctx.fillStyle = spec.body;
+        ctx.beginPath();
+        ctx.moveTo(-44, -6);
+        ctx.lineTo(-40, -32);
+        ctx.lineTo(40, -32);
+        ctx.lineTo(44, -6);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = spec.body;
+        ctx.beginPath();
+        ctx.moveTo(-30, -32);
+        ctx.lineTo(-22, -52);
+        ctx.lineTo(22, -52);
+        ctx.lineTo(30, -32);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#1e293b";
+        ctx.beginPath();
+        ctx.moveTo(-24, -34);
+        ctx.lineTo(-18, -48);
+        ctx.lineTo(18, -48);
+        ctx.lineTo(24, -34);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = spec.stripe;
+        ctx.fillRect(-7, -51, 5, 45);
+        ctx.fillRect(2, -51, 5, 45);
+
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(-34, -37, 5, 7);
+        ctx.fillRect(29, -37, 5, 7);
+        ctx.fillStyle = "#1e293b";
+        ctx.beginPath();
+        ctx.roundRect(-44, -42, 88, 6, 3);
+        ctx.fill();
+
+        ctx.fillStyle = "#fecaca";
+        ctx.beginPath();
+        ctx.roundRect(-40, -25, 22, 7, 3);
+        ctx.roundRect(18, -25, 22, 7, 3);
+        ctx.fill();
+
+        ctx.strokeStyle = "#dc2626";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(-40, -25, 22, 7);
+        ctx.strokeRect(18, -25, 22, 7);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.roundRect(-17, -23, 34, 11, 3);
+        ctx.fill();
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 7.5px Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(spec.plate || "HERO-1", 0, -17.5);
+
+        ctx.fillStyle = "#334155";
+        ctx.beginPath();
+        ctx.arc(-24, -4, 5.5, 0, Math.PI * 2);
+        ctx.arc(24, -4, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(-24, -4, 3, 0, Math.PI * 2);
+        ctx.arc(24, -4, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (flameOn) {
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath();
+          ctx.moveTo(-28, -2);
+          ctx.lineTo(-24, 15 + Math.random() * 6);
+          ctx.lineTo(-20, -2);
+          ctx.moveTo(20, -2);
+          ctx.lineTo(24, 15 + Math.random() * 6);
+          ctx.lineTo(28, -2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      /* ================= 8. إعدادات المرآب ================= */
+      function syncGarageSelection() {
+        const spec = CAR_TYPES[chosenCarIdx];
+        if (selectedCarTitle) selectedCarTitle.textContent = spec.name;
+        const cards = document.querySelectorAll("#carCardsGrid .car-card");
+        cards.forEach(function (card) {
+          const idx = Number(card.getAttribute("data-idx"));
+          if (idx === chosenCarIdx) card.classList.add("active");
+          else card.classList.remove("active");
+        });
+      }
+
+      bindAction(document.getElementById("prevCarBtn"), function () {
+        chosenCarIdx = (chosenCarIdx - 1 + CAR_TYPES.length) % CAR_TYPES.length;
+        syncGarageSelection();
+        playEngineSound();
+      });
+
+      bindAction(document.getElementById("nextCarBtn"), function () {
+        chosenCarIdx = (chosenCarIdx + 1) % CAR_TYPES.length;
+        syncGarageSelection();
+        playEngineSound();
+      });
+
+      document.querySelectorAll("#carCardsGrid .car-card").forEach(function (card) {
+        bindAction(card, function () {
+          chosenCarIdx = Number(card.getAttribute("data-idx"));
+          syncGarageSelection();
+          playEngineSound();
+        });
+      });
+
+      bindAction(document.getElementById("revSoundBtn"), function () {
+        playEngineSound();
+      });
+
+      document.querySelectorAll("#countSelector .seg-btn").forEach(function (btn) {
+        bindAction(btn, function () {
+          chosenCount = Number(btn.getAttribute("data-count"));
+          document.querySelectorAll("#countSelector .seg-btn").forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          playBeep(640, 0.08, "sine", 0, 0.09);
+        });
+      });
+
+      document.querySelectorAll("#orderSelector .seg-btn").forEach(function (btn) {
+        bindAction(btn, function () {
+          chosenOrder = btn.getAttribute("data-order");
+          document.querySelectorAll("#orderSelector .seg-btn").forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          playBeep(640, 0.08, "sine", 0, 0.09);
+        });
+      });
+
+      bindAction(soundBtn, function () {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? "🔊" : "🔇";
+        if (soundOn) getAudio();
+      });
+
+      /* ================= 9. تجهيز الجلسة والسيارات المنافسة المتباعدة ================= */
+      function prepareSessionWords() {
+        let pool = MASTER_WORDS.slice();
+        if (chosenOrder === "rand") {
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = pool[i];
+            pool[i] = pool[j];
+            pool[j] = tmp;
+          }
+        }
+        return pool.slice(0, chosenCount);
+      }
+
+      function spawnSpacedRivals() {
+        rivals = [
+          {
+            lane: 0.0,
+            targetLane: 0.0,
+            progress: 0.44,
+            speed: 0.145,
+            alpha: 1,
+            blasted: false,
+            spec: { body: "#f97316", dark: "#9a3412", stripe: "#ffffff", plate: "KING-1" }
+          },
+          {
+            lane: -0.58,
+            targetLane: -0.58,
+            progress: 0.24,
+            speed: 0.135,
+            alpha: 1,
+            blasted: false,
+            spec: { body: "#0ea5e9", dark: "#0369a1", stripe: "#ffffff", plate: "RIVAL-1" }
+          },
+          {
+            lane: 0.58,
+            targetLane: 0.58,
+            progress: 0.33,
+            speed: 0.138,
+            alpha: 1,
+            blasted: false,
+            spec: { body: "#10b981", dark: "#065f46", stripe: "#fde047", plate: "RIVAL-2" }
+          }
+        ];
+      }
+
+      function updateHud() {
+        starsCountText.textContent = String(stars);
+        const total = sessionWords.length || 10;
+        const currentNum = Math.min(wordIdx + 1, total);
+        wallCounterText.textContent = "السُّورُ " + currentNum + " / " + total;
+        const pct = Math.round((wordIdx / total) * 100);
+        progressPct.textContent = pct + "%";
+        progressFill.style.width = pct + "%";
+
+        bombCountBadge.textContent = String(bombs);
+        if (bombs > 0) bombBtn.classList.remove("empty");
+        else bombBtn.classList.add("empty");
+      }
+
+      function resizeCanvases() {
+        canvasW = window.innerWidth || 390;
+        canvasH = window.innerHeight || 844;
+        if (raceCanvas) {
+          raceCanvas.width = canvasW;
+          raceCanvas.height = canvasH;
+        }
+        if (confettiCanvas) {
+          confettiCanvas.width = canvasW;
+          confettiCanvas.height = canvasH;
+        }
+      }
+
+      window.addEventListener("resize", resizeCanvases);
+
+      /* ================= 10. بدء السباق والعدّ التنازلي بالإنجليزية ================= */
+      function startCountdown() {
+        state = "COUNTDOWN";
+        countdownOverlay.classList.remove("hidden");
+        const steps = ["3", "2", "1", "GO!"];
+        let step = 0;
+
+        function nextStep() {
+          if (state !== "COUNTDOWN") return;
+          if (step < steps.length) {
+            const label = steps[step];
+            countdownText.textContent = label;
+            countdownText.style.color = label === "GO!" ? "#4ade80" : "#facc15";
+            playBeep(label === "GO!" ? 880 : 520, label === "GO!" ? 0.28 : 0.15, "triangle", 0, 0.15);
+            step++;
+            countdownTimer = setTimeout(nextStep, 650);
+          } else {
+            countdownOverlay.classList.add("hidden");
+            state = "RACING";
+          }
+        }
+
+        if (countdownTimer) clearTimeout(countdownTimer);
+        nextStep();
+      }
+
+      bindAction(document.getElementById("startRaceBtn"), function () {
+        getAudio();
+        sessionWords = prepareSessionWords();
+        wordIdx = 0;
+        stars = 0;
+        bombs = 0;
+        wallProgress = 0;
+        playerLane = 0;
+        steerVal = 0;
+        draggingWheel = false;
+        jumpHeight = 0;
+        jumpVel = 0;
+        padDist = 0.52;
+        padLane = 0;
+        missiles = [];
+        particles = [];
+        spawnSpacedRivals();
+        updateHud();
+
+        garageScreen.classList.add("hidden");
+        victoryScreen.classList.add("hidden");
+        wallPuzzleScreen.classList.add("hidden");
+        raceScreen.classList.remove("hidden");
+        progressPanel.classList.remove("hidden");
+        garageHomeBtn.classList.remove("hidden");
+
+        resizeCanvases();
+        startCountdown();
+      });
+
+      function returnToGarage() {
+        state = "GARAGE";
+        if (countdownTimer) clearTimeout(countdownTimer);
+        countdownOverlay.classList.add("hidden");
+        raceScreen.classList.add("hidden");
+        wallPuzzleScreen.classList.add("hidden");
+        victoryScreen.classList.add("hidden");
+        progressPanel.classList.add("hidden");
+        garageHomeBtn.classList.add("hidden");
+        garageScreen.classList.remove("hidden");
+      }
+
+      bindAction(garageHomeBtn, returnToGarage);
+      bindAction(document.getElementById("victoryGarageBtn"), returnToGarage);
+      bindAction(document.getElementById("playAgainBtn"), function () {
+        document.getElementById("startRaceBtn").click();
+      });
+
+      /* ================= 11. التحكم بالمقود الرياضي (يعود تلقائياً للاستقامة) ================= */
+      function beginWheel(clientX) {
+        draggingWheel = true;
+        dragStartX = clientX;
+      }
+
+      function moveWheel(clientX) {
+        if (!draggingWheel) return;
+        const dx = clientX - dragStartX;
+        steerVal = Math.max(-1, Math.min(1, dx / 48));
+      }
+
+      function endWheel() {
+        draggingWheel = false;
+        steerVal = 0;
+      }
+
+      if (steeringWheel) {
+        steeringWheel.ontouchstart = function (e) {
+          if (e.touches && e.touches.length > 0) {
+            e.preventDefault();
+            beginWheel(e.touches[0].clientX);
+          }
+        };
+        steeringWheel.ontouchmove = function (e) {
+          if (e.touches && e.touches.length > 0) {
+            e.preventDefault();
+            moveWheel(e.touches[0].clientX);
+          }
+        };
+        steeringWheel.ontouchend = endWheel;
+        steeringWheel.ontouchcancel = endWheel;
+
+        steeringWheel.onmousedown = function (e) {
+          e.preventDefault();
+          beginWheel(e.clientX);
+        };
+      }
+
+      window.addEventListener("mousemove", function (e) {
+        if (draggingWheel) moveWheel(e.clientX);
+      });
+      window.addEventListener("mouseup", endWheel);
+
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") keyLeft = true;
+        if (e.key === "ArrowRight") keyRight = true;
+      });
+      window.addEventListener("keyup", function (e) {
+        if (e.key === "ArrowLeft") keyLeft = false;
+        if (e.key === "ArrowRight") keyRight = false;
+      });
+
+      /* ================= 12. زر القنبلة اليدوي ================= */
+      bindAction(bombBtn, function () {
+        if (state !== "RACING") return;
+        if (bombs <= 0) {
+          showToast("اكْسِرْ سُورَ الكَلِماتِ لِتَحْصُلَ عَلى قُنْبُلَةٍ! 💣");
+          return;
+        }
+
+        let target = null;
+        let bestProg = 99;
+        for (let i = 0; i < rivals.length; i++) {
+          const r = rivals[i];
+          if (!r.blasted && r.alpha > 0.25 && r.progress > 0.14 && r.progress < 0.90) {
+            if (r.progress < bestProg) {
+              bestProg = r.progress;
+              target = r;
+            }
+          }
+        }
+
+        if (!target) {
+          showToast("لا يوجَدُ مُنافِسٌ قَريبٌ حالِيّاً!");
+          return;
+        }
+
+        bombs--;
+        updateHud();
+        playBeep(320, 0.25, "sawtooth", 0, 0.15);
+
+        missiles.push({
+          lane: playerLane,
+          prog: 0.12,
+          target: target
+        });
+      });
+
+      /* ================= 13. شاشة السور القريبة ومربعات المقاطع ================= */
+      function openWallPuzzle() {
+        state = "PUZZLE";
+        const item = sessionWords[wordIdx];
+        nextSyllableIdx = 0;
+
+        puzzlePrompt.textContent = "اقْرَأِ المَقْطَعَ المُضيءَ وَاضْغَطْ عَلَيْهِ بِالتَّرْتيبِ 👇";
+        syllablesRow.innerHTML = "";
+        syllablesRow.classList.remove("hidden");
+        smashWordBtn.classList.add("hidden");
+        smashWordBtn.textContent = item.word;
+
+        const btnList = [];
+
+        item.parts.forEach(function (part, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = part;
+          btn.className = "syllable-btn" + (idx === 0 ? " lit" : "");
+
+          bindAction(btn, function () {
+            if (idx !== nextSyllableIdx) {
+              playBeep(180, 0.15, "sawtooth", 0, 0.10);
+              return;
+            }
+
+            btn.classList.remove("lit");
+            btn.classList.add("done");
+            playBeep(520 + idx * 120, 0.16, "triangle", 0, 0.15);
+            nextSyllableIdx++;
+
+            if (nextSyllableIdx < item.parts.length) {
+              btnList[nextSyllableIdx].classList.add("lit");
+            } else {
+              setTimeout(function () {
+                puzzlePrompt.textContent = "اضْغَطْ عَلى الكَلِمَةِ لِتَحْطيمِ السُّورِ! 💥";
+                syllablesRow.classList.add("hidden");
+                smashWordBtn.classList.remove("hidden");
+                playBeep(880, 0.22, "sine", 0, 0.15);
+              }, 200);
+            }
+          });
+
+          btnList.push(btn);
+          syllablesRow.appendChild(btn);
+        });
+
+        wallPuzzleScreen.classList.remove("hidden");
+      }
+
+      bindAction(smashWordBtn, function () {
+        wallPuzzleScreen.classList.add("hidden");
+        playBoomSound();
+        playEngineSound();
+
+        stars++;
+        bombs++;
+        wordIdx++;
+        updateHud();
+
+        for (let i = 0; i < 28; i++) {
+          particles.push({
+            x: canvasW * 0.5 + (Math.random() - 0.5) * 180,
+            y: canvasH * 0.42 + (Math.random() - 0.5) * 90,
+            vx: (Math.random() - 0.5) * 420,
+            vy: -140 - Math.random() * 260,
+            size: 10 + Math.random() * 14,
+            color: i % 3 === 0 ? "#facc15" : "#57534e",
+            life: 0.85
+          });
+        }
+
+        if (wordIdx >= sessionWords.length) {
+          openVictoryScreen();
+        } else {
+          wallProgress = 0;
+          padDist = 0.52;
+          padLane = (wordIdx % 3 - 1) * 0.35;
+          spawnSpacedRivals();
+          state = "RACING";
+        }
+      });
+
+      /* ================= 14. شاشة الفوز والاحتفال ================= */
+      function openVictoryScreen() {
+        state = "VICTORY";
+        victoryStatsText.textContent = "جَمَعْتَ " + stars + " نُجومٍ ذَهَبِيَّةٍ ⭐";
+        victoryScreen.classList.remove("hidden");
+        playVictoryApplause();
+
+        confettiPieces = [];
+        const icons = ["⭐", "🏆", "🎉", "✨"];
+        const colors = ["#facc15", "#ef4444", "#38bdf8", "#4ade80", "#f472b6"];
+        for (let i = 0; i < 65; i++) {
+          confettiPieces.push({
+            x: Math.random() * canvasW,
+            y: -Math.random() * canvasH,
+            vy: 110 + Math.random() * 170,
+            vx: (Math.random() - 0.5) * 70,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 5,
+            size: 10 + Math.random() * 10,
+            color: colors[i % colors.length],
+            emoji: i % 5 === 0 ? icons[i % icons.length] : null
+          });
+        }
+      }
+
+      /* ================= 15. تحديث ورسم السباق ثلاثي الأبعاد (منظور أرضي متصل) ================= */
+      function updateRace(dt) {
+        if (state !== "RACING") return;
+
+        let activeSteer = steerVal;
+        if (keyLeft) activeSteer = -0.85;
+        if (keyRight) activeSteer = 0.85;
+
+        playerLane += activeSteer * 1.65 * dt;
+        if (!draggingWheel && !keyLeft && !keyRight) {
+          playerLane *= Math.pow(0.25, dt);
+        }
+        playerLane = Math.max(-0.82, Math.min(0.82, playerLane));
+
+        const speed = jumpHeight > 0 ? 0.22 : 0.165;
+        roadScroll += speed * 900 * dt;
+        wallProgress += (speed / SEGMENT_LENGTH) * dt * 2.1;
+
+        if (jumpHeight > 0 || jumpVel !== 0) {
+          jumpHeight += jumpVel * dt;
+          jumpVel -= 620 * dt;
+          if (jumpHeight <= 0) {
+            jumpHeight = 0;
+            jumpVel = 0;
+          }
+        }
+
+        const padScreenProg = padDist - wallProgress;
+        if (jumpHeight === 0 && Math.abs(padScreenProg - 0.12) < 0.04 && Math.abs(playerLane - padLane) < 0.28) {
+          jumpVel = 245;
+          playBeep(660, 0.22, "sine", 0, 0.14);
+        }
+
+        for (let i = 0; i < rivals.length; i++) {
+          const r = rivals[i];
+          if (r.blasted) continue;
+
+          r.progress += (r.speed - speed * 0.65) * dt;
+          if (r.progress < 0.17) r.progress = 0.17;
+
+          const distToWall = (1.0 - wallProgress) - r.progress;
+          if (distToWall < 0.16) {
+            r.alpha = Math.max(0, distToWall / 0.16);
+          } else {
+            r.alpha = 1;
+          }
+        }
+
+        for (let m = missiles.length - 1; m >= 0; m--) {
+          const ms = missiles[m];
+          ms.prog += 1.45 * dt;
+          ms.lane += (ms.target.lane - ms.lane) * Math.min(1, dt * 10);
+
+          if (ms.prog >= ms.target.progress) {
+            ms.target.blasted = true;
+            playBoomSound();
+            const pt = projectTrackPoint(ms.target.progress, ms.target.lane, getCurveOffset());
+            for (let k = 0; k < 24; k++) {
+              particles.push({
+                x: pt.x,
+                y: pt.y - 16,
+                vx: (Math.random() - 0.5) * 320,
+                vy: -90 - Math.random() * 200,
+                size: 8 + Math.random() * 10,
+                color: k % 2 === 0 ? "#f97316" : "#facc15",
+                life: 0.7
+              });
+            }
+            missiles.splice(m, 1);
+          }
+        }
+
+        if (wallProgress >= 1.0) {
+          wallProgress = 1.0;
+          openWallPuzzle();
+        }
+      }
+
+      function getCurveOffset() {
+        const isCurveWall = ((wordIdx + 1) % 7 === 0);
+        if (!isCurveWall) return 0;
+        return Math.sin(wallProgress * Math.PI) * (canvasW * 0.22);
+      }
+
+      function projectTrackPoint(depth01, lane, curveOffset) {
+        const horizonY = canvasH * 0.34;
+        const bottomY = canvasH;
+        const persp = Math.pow(1 - depth01, 1.35);
+        const y = horizonY + (bottomY - horizonY) * persp;
+
+        const roadHalfBottom = canvasW * 0.44;
+        const roadHalfTop = canvasW * 0.095;
+        const halfW = roadHalfTop + (roadHalfBottom - roadHalfTop) * persp;
+
+        const curveShift = (curveOffset || 0) * Math.pow(depth01, 1.5);
+        const centerX = canvasW * 0.5 + curveShift;
+        const x = centerX + lane * halfW * 0.78;
+
+        return { x: x, y: y, halfW: halfW, persp: persp };
+      }
+
+      function renderRace(dt) {
+        if (!raceCtx) return;
+        const ctx = raceCtx;
+        const horizonY = canvasH * 0.34;
+        const curveOffset = getCurveOffset();
+
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+        skyGrad.addColorStop(0, "#0284c7");
+        skyGrad.addColorStop(1, "#7dd3fc");
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, canvasW, horizonY + 4);
+
+        ctx.fillStyle = "rgba(254, 240, 138, 0.35)";
+        ctx.beginPath();
+        ctx.arc(canvasW * 0.78, horizonY * 0.42, 38, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.arc(canvasW * 0.78, horizonY * 0.42, 24, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
+        ctx.beginPath();
+        ctx.arc(canvasW * 0.25, horizonY * 0.36, 18, 0, Math.PI * 2);
+        ctx.arc(canvasW * 0.30, horizonY * 0.34, 22, 0, Math.PI * 2);
+        ctx.arc(canvasW * 0.35, horizonY * 0.37, 16, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#475569";
+        ctx.beginPath();
+        ctx.moveTo(0, horizonY);
+        ctx.lineTo(canvasW * 0.18, horizonY - 46);
+        ctx.lineTo(canvasW * 0.38, horizonY - 14);
+        ctx.lineTo(canvasW * 0.60, horizonY - 54);
+        ctx.lineTo(canvasW * 0.84, horizonY - 18);
+        ctx.lineTo(canvasW, horizonY - 40);
+        ctx.lineTo(canvasW, horizonY);
+        ctx.closePath();
+        ctx.fill();
+
+        const grassGrad = ctx.createLinearGradient(0, horizonY, 0, canvasH);
+        grassGrad.addColorStop(0, "#15803d");
+        grassGrad.addColorStop(1, "#166534");
+        ctx.fillStyle = grassGrad;
+        ctx.fillRect(0, horizonY, canvasW, canvasH - horizonY);
+
+        const steps = 48;
+        const stripePhase = (roadScroll * 0.04) % 2;
+
+        for (let i = steps - 1; i >= 0; i--) {
+          const d0 = i / steps;
+          const d1 = (i + 1) / steps;
+          const p0 = projectTrackPoint(d0, 0, curveOffset);
+          const p1 = projectTrackPoint(d1, 0, curveOffset);
+
+          const isAlt = ((Math.floor(i * 0.45 + stripePhase)) % 2 === 0);
+
+          const curb0 = p0.halfW * 1.09;
+          const curb1 = p1.halfW * 1.09;
+          ctx.fillStyle = isAlt ? "#ef4444" : "#ffffff";
+          ctx.beginPath();
+          ctx.moveTo(p0.x - curb0, p0.y + 1);
+          ctx.lineTo(p0.x + curb0, p0.y + 1);
+          ctx.lineTo(p1.x + curb1, p1.y);
+          ctx.lineTo(p1.x - curb1, p1.y);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = "#1e293b";
+          ctx.beginPath();
+          ctx.moveTo(p0.x - p0.halfW, p0.y + 1);
+          ctx.lineTo(p0.x + p0.halfW, p0.y + 1);
+          ctx.lineTo(p1.x + p1.halfW, p1.y);
+          ctx.lineTo(p1.x - p1.halfW, p1.y);
+          ctx.closePath();
+          ctx.fill();
+
+          if (isAlt) {
+            ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
+            const laneOffsets = [-0.34, 0.34];
+            for (let l = 0; l < laneOffsets.length; l++) {
+              const lo = laneOffsets[l];
+              const w0 = Math.max(1.5, p0.halfW * 0.025);
+              const w1 = Math.max(1.0, p1.halfW * 0.025);
+              const lx0 = p0.x + p0.halfW * lo;
+              const lx1 = p1.x + p1.halfW * lo;
+              ctx.beginPath();
+              ctx.moveTo(lx0 - w0, p0.y);
+              ctx.lineTo(lx0 + w0, p0.y);
+              ctx.lineTo(lx1 + w1, p1.y);
+              ctx.lineTo(lx1 - w1, p1.y);
+              ctx.closePath();
+              ctx.fill();
+            }
+          }
+        }
+
+        for (let t = 7; t >= 0; t--) {
+          const td = ((t / 8) + ((roadScroll * 0.0012) % (1 / 8)));
+          if (td >= 1) continue;
+          const pt = projectTrackPoint(td, 0, curveOffset);
+          const treeScale = 0.25 + pt.persp * 0.85;
+          const sides = [-1, 1];
+          for (let s = 0; s < sides.length; s++) {
+            const tx = pt.x + sides[s] * (pt.halfW * 1.38 + 18 * treeScale);
+            const ty = pt.y;
+            ctx.fillStyle = "#78350f";
+            ctx.fillRect(tx - 4 * treeScale, ty - 22 * treeScale, 8 * treeScale, 22 * treeScale);
+            ctx.fillStyle = "#16a34a";
+            ctx.beginPath();
+            ctx.arc(tx, ty - 28 * treeScale, 18 * treeScale, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#4ade80";
+            ctx.beginPath();
+            ctx.arc(tx - 4 * treeScale, ty - 32 * treeScale, 10 * treeScale, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        const padDepth = padDist - wallProgress;
+        if (padDepth > 0.04 && padDepth < 0.95) {
+          const pp = projectTrackPoint(padDepth, padLane, curveOffset);
+          const pw = pp.halfW * 0.42;
+          const ph = 18 * pp.persp + 5;
+          ctx.fillStyle = "#facc15";
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(pp.x - pw * 0.5, pp.y - ph, pw, ph, 5);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "bold " + Math.max(9, Math.round(13 * pp.persp)) + "px Arial";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("▲▲", pp.x, pp.y - ph * 0.5);
+        }
+
+        const wallDepth = Math.max(0.06, 1.0 - wallProgress);
+        const wp = projectTrackPoint(wallDepth, 0, curveOffset);
+        const wallW = wp.halfW * 2.85;
+        const wallH = Math.max(36, wallW * 0.46);
+        const wallLeft = wp.x - wallW * 0.5;
+        const wallTop = wp.y - wallH;
+
+        ctx.fillStyle = "#57534e";
+        ctx.strokeStyle = "#292524";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(wallLeft, wallTop, wallW, wallH, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = "#44403c";
+        ctx.lineWidth = 1.5;
+        const rows = 4;
+        for (let r = 1; r < rows; r++) {
+          const ry = wallTop + (wallH / rows) * r;
+          ctx.beginPath();
+          ctx.moveTo(wallLeft + 4, ry);
+          ctx.lineTo(wallLeft + wallW - 4, ry);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = "#facc15";
+        ctx.fillRect(wallLeft + 4, wallTop + 3, wallW - 8, Math.max(4, wallH * 0.08));
+
+        const boardW = wallW * 0.64;
+        const boardH = wallH * 0.62;
+        const boardX = wp.x - boardW * 0.5;
+        const boardY = wallTop + wallH * 0.22;
+
+        ctx.fillStyle = "#0f172a";
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = Math.max(2, 3.5 * wp.persp);
+        ctx.beginPath();
+        ctx.roundRect(boardX, boardY, boardW, boardH, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        const currentWordObj = sessionWords[wordIdx] || MASTER_WORDS[0];
+        ctx.fillStyle = "#fde047";
+        ctx.font = "900 " + Math.max(14, Math.round(boardH * 0.56)) + "px 'Geeza Pro', 'Tahoma', 'Arial', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(currentWordObj.word, wp.x, boardY + boardH * 0.52);
+
+        const sortedRivals = rivals.slice().sort(function (a, b) {
+          return b.progress - a.progress;
+        });
+
+        for (let i = 0; i < sortedRivals.length; i++) {
+          const r = sortedRivals[i];
+          if (r.blasted || r.alpha <= 0.02) continue;
+          const rp = projectTrackPoint(r.progress, r.lane, curveOffset);
+          const rScale = 0.28 + rp.persp * 0.72;
+          ctx.save();
+          ctx.globalAlpha = r.alpha;
+          drawRearSportsCar(ctx, rp.x, rp.y, rScale, r.spec, 0, true);
+          ctx.restore();
+        }
+
+        for (let m = 0; m < missiles.length; m++) {
+          const ms = missiles[m];
+          const mp = projectTrackPoint(ms.prog, ms.lane, curveOffset);
+          ctx.fillStyle = "#ef4444";
+          ctx.beginPath();
+          ctx.arc(mp.x, mp.y - 14, 8 * mp.persp + 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#fde047";
+          ctx.beginPath();
+          ctx.arc(mp.x, mp.y - 14, 4 * mp.persp + 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const playerDepth = 0.14;
+        const pp = projectTrackPoint(playerDepth, playerLane, curveOffset);
+        const activeSteer = keyLeft ? -0.7 : (keyRight ? 0.7 : steerVal);
+        const carScale = 0.96;
+        drawRearSportsCar(
+          ctx,
+          pp.x,
+          pp.y - jumpHeight,
+          carScale,
+          CAR_TYPES[chosenCarIdx],
+          activeSteer * 0.08,
+          state === "RACING"
+        );
+
+        if (steeringWheel) {
+          steeringWheel.style.transform = "rotate(" + Math.round(activeSteer * 38) + "deg)";
+        }
+
+        for (let p = particles.length - 1; p >= 0; p--) {
+          const pt = particles[p];
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.vy += 460 * dt;
+          pt.life -= dt;
+          if (pt.life <= 0) {
+            particles.splice(p, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, pt.life);
+          ctx.fillStyle = pt.color;
+          ctx.fillRect(pt.x - pt.size * 0.5, pt.y - pt.size * 0.5, pt.size, pt.size);
+          ctx.restore();
+        }
+      }
+
+      function renderConfetti(dt) {
+        if (state !== "VICTORY" || !confettiCtx) return;
+        const ctx = confettiCtx;
+        ctx.clearRect(0, 0, canvasW, canvasH);
+        for (let i = 0; i < confettiPieces.length; i++) {
+          const c = confettiPieces[i];
+          c.y += c.vy * dt;
+          c.x += c.vx * dt;
+          c.rot += c.vrot * dt;
+          if (c.y > canvasH + 30) {
+            c.y = -20;
+            c.x = Math.random() * canvasW;
+          }
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          if (c.emoji) {
+            ctx.font = (c.size + 10) + "px Arial";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(c.emoji, 0, 0);
+          } else {
+            ctx.fillStyle = c.color;
+            ctx.fillRect(-c.size * 0.5, -c.size * 0.3, c.size, c.size * 0.6);
+          }
+          ctx.restore();
+        }
+      }
+
+      /* ================= 16. حلقة الرسم الرئيسية ================= */
+      let lastFrameTime = performance.now();
+
+      function mainLoop(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+        lastFrameTime = now;
+
+        if (state === "GARAGE" && garageCtx) {
+          garageCtx.clearRect(0, 0, 245, 156);
+          const bob = Math.sin(now * 0.005) * 2.2;
+          if (garageFlame > 0) garageFlame -= dt;
+          drawRearSportsCar(garageCtx, 122.5, 124 + bob, 1.08, CAR_TYPES[chosenCarIdx], 0, garageFlame > 0);
+        } else if (state === "COUNTDOWN" || state === "RACING" || state === "PUZZLE") {
+          updateRace(dt);
+          renderRace(dt);
+        } else if (state === "VICTORY") {
+          renderConfetti(dt);
+        }
+
+        requestAnimationFrame(mainLoop);
+      }
+
+      resizeCanvases();
+      syncGarageSelection();
+      requestAnimationFrame(mainLoop);
+    })();
+  </script>
+</body>
+</html>
